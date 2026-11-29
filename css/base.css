@@ -1,0 +1,133 @@
+/* =========================================================
+   BASE  -  tokens, reset, typography
+   Base look: Pilipino Komiks on newsprint. themes.css gives each section its own look.
+   ========================================================= */
+
+:root {
+  /* Newsprint + ink */
+  --paper: #f4edda;
+  --paper-2: #eadfc2;
+  --paper-3: #fffaf0;
+  --ink: #16130f;
+  --ink-soft: #3d372e;
+  --ink-mute: #6a6254;
+
+  /* Spot colours, one per section */
+  --red: #c92a20;
+  --red-tint: #f7d9d4;
+  --blue: #2349c9;
+  --blue-tint: #d9e1f7;
+  --green: #1b7a43;
+  --green-tint: #d6ecd9;
+  --yellow: #ffc82e;
+  --yellow-tint: #fff0bd;
+
+  /* Type */
+  --font-display: "Archivo", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Shape */
+  --line: 3px;
+  --radius: 4px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  /* faint newsprint grain */
+  background-image:
+    radial-gradient(rgba(22, 19, 15, 0.055) 0.7px, transparent 0.8px);
+  background-size: 5px 5px;
+}
+
+img, svg { max-width: 100%; display: block; }
+img { height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+dl, dd { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--red); }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+.ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--yellow);
+  border: var(--line) solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

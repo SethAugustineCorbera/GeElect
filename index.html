@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seth Augustine J. Corbera | Portfolio</title>
+  <meta name="description" content="Portfolio of Seth Augustine J. Corbera, an IT student and web developer: writing on Filipino cartoon heroes, favorite music, and the local economy of Panabo City." />
+  <meta name="theme-color" content="#16130f" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Seth Augustine J. Corbera | Portfolio" />
+  <meta property="og:description" content="Cartoons, performers and the experience economy of Panabo City." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130f'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffc82e'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='900' text-anchor='middle' fill='%2316130f' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Righteous&family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+
+  <!-- Script -->
+  <script src="js/main.js" defer></script>
+</head>
+<body data-theme="comic">
+
+  <!-- ================= ICON SET ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="#home">Portfolio</a>
+
+      <a class="np-chip" id="npChip" href="#music" hidden aria-live="polite">
+        <span class="np-disc" aria-hidden="true"><img src="" alt="" /></span>
+        <span class="np-text"><span class="np-k">Now playing</span><span class="np-t" id="npTitle"></span></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#cartoons">Cartoons</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#panabo">Panabo</a></li>
+        <li><a href="#references">Sources</a></li>
+        <li><a href="#author">About</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= COVER ================= -->
+    <section class="cover" id="home" data-theme="comic">
+      <div class="container cover-inner">
+
+        <div class="cover-text">
+          <p class="cover-meta">
+            <span class="sticker sticker-ink">Portfolio</span>
+            <span>BSIT student</span>
+            <span>Web developer</span>
+          </p>
+          <h1 class="cover-title">
+            <span class="line">Seth</span>
+            <span class="line outline">Augustine</span>
+            <span class="line fill-red">Corbera</span>
+          </h1>
+          <p class="cover-sub">I build web systems and write about the things around me: the cartoon heroes Filipino kids grow up with, the music I keep on repeat, and who really gets to enjoy the experiences Panabo City sells.</p>
+          <div class="cover-actions">
+            <a class="btn" href="#contents"><svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>See more</a>
+            <a class="btn btn-paper" href="#author">Contact me</a>
+          </div>
+        </div>
+
+        <div class="cover-figure">
+          <span class="burst" aria-hidden="true">Hello!</span>
+          <figure class="cover-photo">
+            <img
+              src="assets/images/seth-900.webp"
+              srcset="assets/images/seth-560.webp 560w, assets/images/seth-900.webp 900w"
+              sizes="(max-width: 960px) 70vw, 380px"
+              width="900" height="1125"
+              alt="Portrait of Seth Corbera in a white shirt, smiling" />
+            <figcaption>Seth Corbera<small>BSIT 3rd year &middot; DNSC</small></figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CONTENTS ================= -->
+    <section class="contents" id="contents" data-theme="comic">
+      <div class="container">
+        <div class="contents-head">
+          <h2>Selected work</h2>
+        </div>
+
+        <div class="grid-3">
+          <a class="toc-card toc-red" href="#cartoons">
+            <span class="toc-n">01</span>
+            <h3>Cartoons</h3>
+            <p>Panday and Darna: two Filipino heroes, the values they carry, and what they teach kids.</p>
+            <span class="toc-go">Read more &rarr;</span>
+          </a>
+          <a class="toc-card toc-blue" href="#music">
+            <span class="toc-n">02</span>
+            <h3>Music</h3>
+            <p>Cup of Joe and One Direction: foreign influence on OPM and a foreign band&rsquo;s influence on me.</p>
+            <span class="toc-go">Read more &rarr;</span>
+          </a>
+          <a class="toc-card toc-green" href="#panabo">
+            <span class="toc-n">03</span>
+            <h3>Panabo</h3>
+            <p>Binulig Festival and Cold Brew Caf&eacute; seen through Marxism and Functionalism.</p>
+            <span class="toc-go">Read more &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CARTOONS  (comic theme)
+         ===================================================== -->
+    <section class="section theme-comic" id="cartoons" data-theme="comic" style="--accent: var(--red)">
+      <div class="container">
+
+        <header class="part-head reveal">
+          <span class="part-num" aria-hidden="true">01</span>
+          <div class="part-titles">
+            <span class="part-label">Cartoons &amp; komiks</span>
+            <h2>Heroes in ink: Panday and Darna</h2>
+          </div>
+        </header>
+
+        <p class="part-lede reveal">Before streaming and superhero movies, Filipino kids already had heroes of their own. I picked <strong>Panday</strong> and <strong>Darna</strong> because both began as komiks, both were later turned into animated series, and both keep coming back in new versions. That long life is what makes them popular culture and not just old stories.</p>
+
+        <!-- ---------- PANDAY ---------- -->
+        <article class="feature" id="panday">
+          <div class="feature-art reveal">
+            <figure class="shot shot-natural">
+                <img src="assets/images/panday1.jpg" width="980" height="1600" loading="lazy" alt="Poster for the 1986 animated TV series Ang Panday" />
+                <figcaption>Ang Panday, 1986 animated TV series</figcaption>
+              </figure>
+            <div class="thumbs">
+              <figure class="shot shot-natural">
+                <img src="assets/images/panday3.jpeg" width="264" height="377" loading="lazy" alt="Poster for the 2017 film Ang Panday" />
+                <figcaption>2017 film poster</figcaption>
+              </figure>
+              <figure class="shot shot-natural">
+                <img src="assets/images/panday2.jpg" width="1067" height="1600" loading="lazy" alt="Character concept art for Ang Panday, 2017" />
+                <figcaption>2017 character concept art</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="feature-text reveal">
+            <h3 class="feature-name">Ang Panday</h3>
+
+            <dl class="credit-box">
+              <dt>Creators</dt><dd>Carlo J. Caparas (creator) and Steve Gan (artist)</dd>
+              <dt>Origin</dt><dd>Komiks hero serialized in <em>Pilipino Komiks</em>, around 1979</dd>
+              <dt>Cartoon</dt><dd>1986 animated TV series by Gerry Garcia, called the first Filipino-made animated TV series</dd>
+              <dt>Audience</dt><dd>Komiks readers, then film and TV audiences, and children through the cartoon</dd>
+            </dl>
+
+            <p><strong>What it is.</strong> <em>Panday</em> is the Filipino word for blacksmith, so the hero is named after a hands-on trade. In the story, Panday, or Flavio, is a humble blacksmith who forges a magical sword from a meteorite (SunStar Cebu, n.d.) and uses it to fight evil. His power is tied to a stone called <em>taeng-bituin</em>, which the Philippine Star translates as &ldquo;droppings of the stars&rdquo; (Lo, 2005). The komiks hero reached the big screen in 1979 with Fernando Poe Jr. in the title role, followed by three sequels through 1984. Later versions starred Bong Revilla, Jinggoy Estrada and Jericho Rosales (Lo, 2005). In 1986, animator Gerry Garcia adapted the hero into a TV cartoon. It was short-lived because of production costs, but it earned Garcia a special citation from the Film Academy of the Philippines (Philippine Center New York, n.d.), and the Inquirer reported that he was finally getting his due as its animator (Inquirer Entertainment, 2011).</p>
+
+            <div class="caption-box" style="margin: 28px 0 8px;">
+              <span class="tag">What it reflects (my reading)</span>
+              <ul class="value-list">
+                <li><span class="v-n">1</span><span><strong>Dignity of labor</strong><span class="d">The hero is named after a trade done with the hands. To me, it tells kids that heroism can start from honest work that ordinary Filipinos respect.</span></span></li>
+                <li><span class="v-n">2</span><span><strong>Courage and protection</strong><span class="d">Panday is a fighter for good, which reflects the hope many people have that someone will stand up against evil.</span></span></li>
+                <li><span class="v-n">3</span><span><strong>Folk imagination</strong><span class="d">A sword forged from a meteorite and a stone of the stars: objects from the sky hold the power. Caparas has said he and his playmates called small stones &ldquo;taeng-bato&rdquo; as kids (Lo, 2005), so an everyday childhood word helped shape a legend.</span></span></li>
+                <li><span class="v-n">4</span><span><strong>Good against evil</strong><span class="d">A clear fight between right and wrong is easy for children to follow and remember.</span></span></li>
+              </ul>
+            </div>
+
+            <p style="margin-top: 22px;"><strong>Many lives.</strong> Panday has moved from komiks to film, TV and animation, with different actors taking the role over the years (Lo, 2005). The 2017 film poster and concept art on this page show that the hero is still being brought back. When audiences keep asking for a character, he has become part of the culture.</p>
+          </div>
+        </article>
+
+        <!-- ---------- DARNA ---------- -->
+        <article class="feature" id="darna">
+          <div class="feature-art reveal">
+            <figure class="shot shot-natural">
+                <img src="assets/images/darna2.jpg" width="1280" height="720" loading="lazy" alt="Darna drawn in the classic komiks style, leaping inside a ring of stars" />
+                <figcaption>Darna in the classic komiks style (art signed Orosco)</figcaption>
+              </figure>
+            <div class="thumbs">
+              <figure class="shot shot-natural">
+                <img src="assets/images/darna1.jpg" width="1400" height="906" loading="lazy" alt="Modern character design sheet for Darna with front, side and back views" />
+                <figcaption>Modern character design sheet</figcaption>
+              </figure>
+              <figure class="shot shot-natural">
+                <img src="assets/images/darna3.jpg" width="1400" height="906" loading="lazy" alt="Concept art of a winged Darna holding a spear" />
+                <figcaption>Concept art: a reimagined Darna</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="feature-text reveal">
+            <h3 class="feature-name">Darna</h3>
+
+            <dl class="credit-box">
+              <dt>Creators</dt><dd>Mars Ravelo (creator); Nestor Redondo provided art for the early stories</dd>
+              <dt>Origin</dt><dd><em>Pilipino Komiks</em> #77, Ace Publications, May 13, 1950</dd>
+              <dt>Cartoon</dt><dd><em>Hero City Kids Force</em>, a Tagalog animated series from ABS-CBN (streamed from November 2021, on TV from October 10, 2022) where Darna teams up with Captain Barbell and Lastikman</dd>
+              <dt>Audience</dt><dd>Komiks, film and TV audiences; the animated series is made for children</dd>
+            </dl>
+
+            <p><strong>What it is.</strong> Narda is described by the Inquirer as &ldquo;a fragile &mdash; sometimes crippled &mdash; girl&rdquo; who finds a magical white stone from outer space. She swallows it and cries &ldquo;Darna!&rdquo; to become a powerful heroine, often accompanied by her younger brother Ding (Inquirer Entertainment, 2020). ABS-CBN counts 14 films and 3 TV shows about Darna in its own list, so each generation gets its own version (ABS-CBN, n.d.). The National Commission for Culture and the Arts adds that Nestor Redondo illustrated the original comics (NCCA, n.d.).</p>
+
+            <div class="caption-box" style="margin: 28px 0 8px;">
+              <span class="tag">What it reflects</span>
+              <ul class="value-list">
+                <li><span class="v-n">1</span><span><strong>Hope</strong><span class="d">ABS-CBN says Darna was released after World War II, when Ravelo felt Filipinos &ldquo;needed a hero,&rdquo; and her stories were meant to give &ldquo;a sense of optimism&rdquo; (ABS-CBN, n.d.).</span></span></li>
+                <li><span class="v-n">2</span><span><strong>Women as heroes</strong><span class="d">Ravelo noticed &ldquo;the lack of female heroes,&rdquo; and Darna was also his tribute to his mother, whom he called his &ldquo;champion and hero&rdquo; (ABS-CBN, n.d.).</span></span></li>
+                <li><span class="v-n">3</span><span><strong>Human heroism</strong><span class="d">The Inquirer says Darna&rsquo;s legacy is &ldquo;not superhuman ability but human heroism,&rdquo; and that she is a human being who faces moral dilemmas (Inquirer Entertainment, 2020).</span></span></li>
+                <li><span class="v-n">4</span><span><strong>Friendship and teamwork</strong><span class="d">In <em>Hero City Kids Force</em> she works with other heroes, and ABS-CBN highlights teamwork and friendship as lessons for kids (ABS-CBN, 2021).</span></span></li>
+              </ul>
+            </div>
+
+            <p style="margin-top: 22px;"><strong>Context.</strong> Darna first appeared in 1950, a few years after the war. A Philippine studies scholar quoted by the Inquirer says superheroes help Filipinos &ldquo;remain optimistic and hopeful despite the many difficulties&rdquo; (Inquirer Entertainment, 2020). That is a good reason she keeps being retold.</p>
+          </div>
+        </article>
+
+        <!-- ---------- EFFECT ON KIDS ---------- -->
+        <h3 class="sub-head reveal">How cartoons shape the way kids think</h3>
+
+        <div class="grid-3">
+          <div class="card effect-card reveal">
+            <p class="effect-k">Attitudes</p>
+            <h4>What children admire</h4>
+            <p>ABS-CBN&rsquo;s list of lessons kids can take from Darna and Captain Barbell includes teamwork and friendship, responsibility and following rules, and being careful with bad jokes and pranks (ABS-CBN, 2021). Children pick up attitudes like these from the heroes they admire.</p>
+          </div>
+          <div class="card effect-card reveal">
+            <p class="effect-k">Behavior</p>
+            <h4>What children copy</h4>
+            <p>The same list turns hero stories into everyday habits: cleaning up after yourself, eating healthy, using gadgets properly and being a responsible pet owner (ABS-CBN, 2021). In my view, kids also copy the fighting, so adults should help them see the difference between play and real harm.</p>
+          </div>
+          <div class="card effect-card reveal">
+            <p class="effect-k">Understanding of culture</p>
+            <h4>What children learn about being Filipino</h4>
+            <p>ABS-CBN says children watching <em>Hero City Kids Force</em> are &ldquo;learning Filipino values&rdquo; such as kindness, generosity and respect (ABS-CBN, 2022). The Tagalog dialogue and local folklore, like the <em>taeng-bituin</em>, come along with the story.</p>
+          </div>
+        </div>
+
+        <p class="caption-box reveal" style="margin-top: 36px;"><span class="tag">A caution</span>Cartoons can also reinforce stereotypes. Darna exists partly because Ravelo noticed the lack of female heroes (ABS-CBN, n.d.), which shows how who gets to be the hero can be limited. I also think a steady diet of imported cartoons can push local stories aside, which is why having our own heroes on screen matters. This caution is my own opinion.</p>
+
+        <div class="reveal" style="margin-top: 56px;">
+          <div class="bubble">
+            <span class="bubble-label">My insight</span>
+            Cartoons <strong>preserve</strong> culture by retelling the same heroes to a new child, <strong>promote</strong> it by making local stories as exciting as imported ones, and <strong>change</strong> it when each version updates the hero. Darna started as a rescuer in the 1950s and is now a woman with her own struggles and choices. When a cartoon is done well, it keeps what we value and lets us grow past what no longer fits.
+          </div>
+          <p class="bubble-by">&mdash; Seth, on cartoons and culture</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="seam seam-comic-retro" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         MUSIC  (retro theme)
+         ===================================================== -->
+    <section class="section theme-retro" id="music" data-theme="retro">
+      <div class="container">
+
+        <header class="part-head reveal">
+          <span class="part-num" aria-hidden="true">02</span>
+          <div class="part-titles">
+            <span class="part-label">Favorite artists</span>
+            <h2>On repeat: Cup of Joe and One Direction</h2>
+          </div>
+        </header>
+
+        <p class="part-lede reveal">My two favorites are <strong>Cup of Joe</strong> from the Philippines and <strong>One Direction</strong> from the United Kingdom and Ireland. They come from different places, but both are known for songs about feelings that anyone can recognize.</p>
+
+        <div class="grid-2" style="align-items: start;">
+
+          <!-- ---------- CUP OF JOE ---------- -->
+          <article class="sleeve reveal" style="--accent: var(--blue)">
+            <figure class="shot shot-natural sleeve-photo">
+              <img src="assets/images/cupofjoe.jpg" width="1600" height="838" loading="lazy" alt="Group photo of the band Cup of Joe in denim and black outfits against a yellow background" />
+              <figcaption>Cup of Joe</figcaption>
+            </figure>
+            <div class="sleeve-title">
+              <span class="sticker sticker-blue">Filipino pick</span>
+              <h3>Cup of Joe</h3>
+              <p class="origin">Baguio &middot; formed Nov 2018</p>
+            </div>
+
+
+            <p><strong>Background.</strong> Cup of Joe formed in Baguio City in November 2018, when its members were still senior high school students at St. Louis University, to perform at an event in Baguio (Tribune, 2023). The band started as a sextet performing covers at school events, and its original songs posted online drew large audiences (Tribune, 2025). Its song &ldquo;Multo&rdquo; debuted at No. 80 on the Billboard Global chart in April 2025, and Philstar describes the band as the first local act to enter the global hit charts. The song was still No. 1 on the Billboard Philippines Hot 100 after 40 weeks (Philstar, 2025). At the first Filipino Music Awards, the band won Song of the Year for &ldquo;Multo&rdquo; and Album of the Year for <em>Silakbo</em> (Billboard Philippines, 2025).</p>
+
+            <p><strong>The band today.</strong> Gian Bernardino and Rapha Ridao on vocals, Gab Fernandez on lead guitar, CJ Fernandez on rhythm guitar and Xen Gareza on keyboards (Billboard Philippines, 2025). The Tribune&rsquo;s 2023 profile also listed Raphael &ldquo;Seve&rdquo; Severino on bass (Tribune, 2023).</p>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">Foreign influence and how it shows up</h4>
+            <div class="remix">
+              <div class="remix-row">
+                <div class="from">Alt-pop sound<small>Synths and harmonies</small></div>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+                <p>The Tribune calls Cup of Joe the leading alt-pop band in the Philippines, with songs that are &ldquo;anthemic&rdquo; and a sound of &ldquo;swelling synths, mesmerizing harmonies, heart-thumping drums.&rdquo; Alt-pop is a style shared with international pop (Tribune, 2025).</p>
+              </div>
+              <div class="remix-row">
+                <div class="from">New Wave and retro pop<small>&ldquo;Bukod Tangi&rdquo; (2021), &ldquo;Estranghero&rdquo; (2022)</small></div>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+                <p>The Tribune says &ldquo;Bukod Tangi&rdquo; has a New Wave style and that the 2022 singles &ldquo;Mananatili&rdquo; and &ldquo;Estranghero&rdquo; drew on 1980s and 1990s pop hits for a more refined sound (Tribune, 2025). Manila Bulletin likewise says they &ldquo;borrowed a page or two from the sonic pop book of the 80&rsquo;s and 90&rsquo;s&rdquo; (Manila Bulletin, 2023).</p>
+              </div>
+              <div class="remix-row">
+                <div class="from">Covers<small>How they began</small></div>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+                <p>The band began by performing covers at school events before writing its own songs (Tribune, 2025). In my view, that shows how learning from songs you already love can lead to your own.</p>
+              </div>
+              <div class="remix-row">
+                <div class="from">In my own listening<small>My opinion, not a source</small></div>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+                <p>On the pop side, I hear Olivia Rodrigo and Harry Styles in their sound. On the Filipino side, I hear the band tradition of Eraserheads and Rivermaya. This is my own impression as a listener.</p>
+              </div>
+            </div>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">Staying Filipino</h4>
+            <p>Even with those influences, the identity is clear. The Tribune notes that the band&rsquo;s songs are all in Filipino despite its English name, with titles like &ldquo;Sagada,&rdquo; &ldquo;Hayaan,&rdquo; &ldquo;Mananatili&rdquo; and &ldquo;Estranghero&rdquo; (Tribune, 2023). Baguio is the band&rsquo;s home base, and Philstar notes that it is where &ldquo;it all began&rdquo; (Philstar, 2025). To me, this is how a local band can use a global sound to tell a Filipino story.</p>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">Songs I point to</h4>
+            <p class="play-hint"><span class="play-hint-icon" aria-hidden="true">&#9654;</span><span><strong>Press play to listen.</strong> Each record spins while its song plays.</span></p>
+            <ol class="tracklist tracklist-art">
+              <li class="track"><div class="disc"><img class="track-art" src="assets/images/estranghero.jpg" width="640" height="640" loading="lazy" alt="Cover art for the single Estranghero by Cup of Joe" /></div><span class="t-name">Estranghero</span><span class="t-note">Released in 2022. The title means &ldquo;stranger.&rdquo; The Tribune says it drew on 1980s and 1990s pop for a more refined sound and helped grow the band&rsquo;s fan base (Tribune, 2025). To me, it is about someone close becoming distant.</span><div class="player" data-player data-title="Estranghero" data-artist="Cup of Joe" data-duration="240"><audio controls preload="none" src="assets/audio/estranghero.mp3">Your browser does not support audio playback.</audio></div></li>
+              <li class="track"><div class="disc"><img class="track-art" src="assets/images/tingin.jpg" width="640" height="640" loading="lazy" alt="Cover art for the single Tingin by Cup of Joe featuring Janine Teñoso" /></div><span class="t-name">Tingin</span><span class="t-note">&ldquo;Tingin&rdquo; means a look or a gaze. It is from the 2023 EP <em>Patutunguhan</em>, a collaboration with Janine Te&ntilde;oso. It debuted at No. 25 on a Billboard Philippines songs chart and peaked at No. 6 (Tribune, 2025), and was a breakthrough hit (Billboard Philippines, 2025).</span><div class="player" data-player data-title="Tingin" data-artist="Cup of Joe and Janine Te&ntilde;oso" data-duration="244"><audio controls preload="none" src="assets/audio/tingin.mp3">Your browser does not support audio playback.</audio></div></li>
+            </ol>
+          </article>
+
+          <!-- ---------- ONE DIRECTION ---------- -->
+          <article class="sleeve reveal" style="--accent: var(--red)">
+            <figure class="shot shot-natural sleeve-photo">
+              <img src="assets/images/onedirection.jpg" width="1600" height="917" loading="lazy" alt="Group photo of the band One Direction seated on wooden crates" />
+              <figcaption>One Direction</figcaption>
+            </figure>
+            <div class="sleeve-title">
+              <span class="sticker sticker-red">Foreign pick</span>
+              <h3>One Direction</h3>
+              <p class="origin">UK &amp; Ireland &middot; formed 2010</p>
+            </div>
+
+
+            <p><strong>Background.</strong> One Direction formed in 2010 on the British TV show <em>The X Factor</em>. The five members, including Harry Styles, Zayn Malik and Liam Payne, auditioned as solo performers and were advised to combine their talents early in the season. They did not win, but Simon Cowell offered them a recording contract soon after (Britannica, n.d.). The group went on indefinite hiatus in 2016. Liam Payne died in October 2024 (Britannica, n.d.), and many fans, including me, still remember him through the group&rsquo;s music.</p>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">What their work says</h4>
+            <div class="remix">
+              <div class="remix-row">
+                <div class="from">Teamwork<small>The group itself</small></div>
+                <span class="arrow" style="color: var(--red)" aria-hidden="true">&rarr;</span>
+                <p>Five solo performers were advised to combine their talents and became one of the best-known groups in pop (Britannica, n.d.). To me, that is a lesson that people do more together than alone.</p>
+              </div>
+              <div class="remix-row">
+                <div class="from">Personal storytelling<small>&ldquo;Story of My Life&rdquo;</small></div>
+                <span class="arrow" style="color: var(--red)" aria-hidden="true">&rarr;</span>
+                <p>American Songwriter describes it as a song about a doomed love, with lyrics each member contributed to. Its video used nearly 7,000 photos of the band, family and friends (American Songwriter, n.d.-a).</p>
+              </div>
+              <div class="remix-row">
+                <div class="from">Cherishing time<small>&ldquo;Night Changes&rdquo;</small></div>
+                <span class="arrow" style="color: var(--red)" aria-hidden="true">&rarr;</span>
+                <p>The song &ldquo;wistfully looks at how quickly time passes&rdquo; and the changes that come with growing up (American Songwriter, n.d.-b).</p>
+              </div>
+            </div>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">How they shaped my philosophy (my own view)</h4>
+            <p>One Direction&rsquo;s story taught me that big things are done with other people: as a student and as a developer working in teams, I try to work like a group that shares the stage. Their songs about personal memories remind me that our own stories matter, and their ballads remind me to slow down and value the people around me, because time passes quickly.</p>
+
+            <h4 style="font-size: 1.3rem; margin-top: 4px;">Songs I point to</h4>
+            <p class="play-hint"><span class="play-hint-icon" aria-hidden="true">&#9654;</span><span><strong>Press play to listen.</strong> Each record spins while its song plays.</span></p>
+            <ol class="tracklist tracklist-art">
+              <li class="track"><div class="disc"><img class="track-art" src="assets/images/storyofmylife.jpg" width="500" height="500" loading="lazy" alt="Cover art for One Direction, Story of My Life" /></div><span class="t-name">Story of My Life</span><span class="t-note">From the album <em>Midnight Memories</em> (2013). A nostalgic pop ballad about a love that is ending, with lyrics written with input from every member (American Songwriter, n.d.-a).</span><div class="player" data-player data-title="Story of My Life" data-artist="One Direction" data-duration="248"><audio controls preload="none" src="assets/audio/story-of-my-life.mp3">Your browser does not support audio playback.</audio></div></li>
+              <li class="track"><div class="disc"><img class="track-art" src="assets/images/nightchanges.png" width="300" height="300" loading="lazy" alt="Cover art for One Direction, Night Changes" /></div><span class="t-name">Night Changes</span><span class="t-note">A song about how quickly time passes and how much changes as we grow up (American Songwriter, n.d.-b).</span><div class="player" data-player data-title="Night Changes" data-artist="One Direction" data-duration="240"><audio controls preload="none" src="assets/audio/night-changes.mp3">Your browser does not support audio playback.</audio></div></li>
+            </ol>
+          </article>
+
+        </div>
+
+        <div class="reflection reveal">
+          <h3>My reflection</h3>
+          <p>Popular culture is rarely pure. Cup of Joe sounds like global pop and still sings in Filipino about Filipino feelings, while One Direction, a British-Irish band, ended up shaping how a student in Davao del Norte thinks about friendship and time. Foreign performers open doors by giving us new sounds and new ways to express ourselves. Filipino performers walk through those doors and make something of their own, and when a song like &ldquo;Multo&rdquo; becomes the first Filipino track on the Billboard global chart (Philstar, 2025), the exchange goes both ways. I think that is how popular culture grows: by borrowing, remixing and being honest about where we come from.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="seam seam-retro-vintage" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         PANABO  (vintage theme)
+         ===================================================== -->
+    <section class="section theme-vintage" id="panabo" data-theme="vintage">
+      <div class="container">
+
+        <header class="part-head reveal">
+          <span class="part-num" aria-hidden="true">03</span>
+          <div class="part-titles">
+            <span class="part-label">Panabo City</span>
+            <h2>Who gets the experience? Binulig and Cold Brew</h2>
+          </div>
+        </header>
+
+        <p class="part-lede reveal">An <strong>experience economy</strong> is one where people pay not just for goods but for the feeling and memory around them (Pine &amp; Gilmore, as summarized by Harvard Business School, 1998). In that idea, an experience is something a business stages so that customers remember it, not just something they buy and use. A cup of coffee is a commodity; an afternoon in a cozy caf&eacute; is an experience. I chose one public event and one private business in Panabo City to see who gains from these experiences.</p>
+
+        <!-- ---------- TICKET 1 ---------- -->
+        <div class="ticket reveal">
+          <div class="ticket-main">
+            <span class="sticker sticker-green">Event &middot; Public</span>
+            <h3 style="margin-top: 12px;">Binulig Festival</h3>
+
+            <div class="ticket-body">
+              <div>
+                <p>Binulig is Panabo&rsquo;s yearly harvest festival, held every October to give thanks for a good harvest (PTV News, 2018). Its 2nd edition was in 2014 and its 13th in 2025, so it began in 2013 (PIA XI, 2014; City Government of Panabo, 2025). Panabo is known as the &ldquo;Banana Capital of the Philippines&rdquo; (SunStar Davao, n.d.).</p>
+                <ul class="ticket-list">
+                  <li><span><strong>Competitions</strong> in dance, skills, beauty and cooking during the week-long 2025 festival, October 6 to 12 (City Government of Panabo, 2025).</span></li>
+                  <li><span><strong>Binulig Agri-Village</strong>, where winners of the competitions were announced at the closing ceremony (City Government of Panabo, 2025). In 2014 there was also an Agri-Trade, Industry and Tourism Expo (PIA XI, 2014).</span></li>
+                  <li><span><strong>Closing celebration</strong> on October 12, 2025 at the Panabo Gymnasium, opened by a Thanksgiving Mass, with a free concert by OPM artist Rob Deniel (City Government of Panabo, 2025).</span></li>
+                </ul>
+                <p style="margin-top: 14px;">In my own experience as a visitor, entrance is generally free, and so are the fireworks displays and concerts.</p>
+              </div>
+              <div class="ticket-photos">
+                <figure class="shot shot-natural">
+                <img src="assets/images/binulig2.jpg" width="1200" height="799" loading="lazy" alt="Three dancers in woven costumes bending backward in front of painted hut and sunflower props at the Binulig Festival" />
+                <figcaption>Binulig Festival dance competition &middot; Photo: Panabo City Information Office</figcaption>
+              </figure>
+                <div class="thumbs">
+                  <figure class="shot shot-natural">
+                <img src="assets/images/binulig3.jpg" width="1200" height="799" loading="lazy" alt="A man and woman performing a traditional dance on a lawn stage during a Binulig Festival event for Indigenous Peoples youth" />
+                <figcaption>IP youth cultural presentation &middot; Panabo City Information Office</figcaption>
+              </figure>
+                  <figure class="shot shot-natural">
+                <img src="assets/images/binulig1.jpg" width="1200" height="799" loading="lazy" alt="Dancers in bright green, pink and orange costumes raising their arms outdoors" />
+                <figcaption>Festival dance performance &middot; Photo: Rodmar Castillo</figcaption>
+              </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="ticket-stub" aria-label="Quick facts">
+            <div>Organizer<b>City Government of Panabo</b></div>
+            <div>Admission<b>Generally free (my experience)</b></div>
+            <div>When<b>Every October</b></div>
+          </aside>
+        </div>
+
+        <!-- ---------- TICKET 2 ---------- -->
+        <div class="ticket reveal">
+          <div class="ticket-main">
+            <span class="sticker sticker-green">Business &middot; Private</span>
+            <h3 style="margin-top: 12px;">Cold Brew Caf&eacute;</h3>
+
+            <div class="ticket-body">
+              <div>
+                <p>Cold Brew Caf&eacute; is a coffee shop in Panabo whose signboard promises &ldquo;Brewed Cold, Tasted Bold.&rdquo; It has an indoor room behind glass doors and an open-air courtyard of umbrellas, folding chairs and string lights where groups of people hang out in the evening, as seen in my photos. In my own observation, customers are not only buying a drink, they are buying a place to stay, the atmosphere and the little treats. My own favorite is their <strong>crinkle cookies</strong>, the reason I keep coming back.</p>
+                <ul class="ticket-list">
+                  <li><span><strong>Drinks</strong> centered on cold brew and other coffee.</span></li>
+                  <li><span><strong>Pastries and cookies</strong>, especially the crinkle cookies.</span></li>
+                  <li><span><strong>Space</strong> to hang out, work or study with friends, open Tuesday to Sunday, 1 PM to 1 AM.</span></li>
+                </ul>
+              </div>
+              <div class="ticket-photos">
+                <figure class="shot shot-natural shot-crop">
+                <img src="assets/images/coldbrew1.jpg" width="1280" height="1600" loading="lazy" alt="Customers sitting under umbrellas and string lights in the open-air courtyard of Cold Brew Cafe at night" style="object-position:50% 80%" />
+                <figcaption>The courtyard at night</figcaption>
+              </figure>
+                <div class="thumbs">
+                  <figure class="shot shot-natural">
+                <img src="assets/images/coldbrew2.jpg" width="1200" height="1600" loading="lazy" alt="Cold Brew Cafe signboard reading Brewed Cold, Tasted Bold, Tuesday to Sunday, 1 PM to 1 AM" style="aspect-ratio:3/4;object-position:50% 50%" />
+                <figcaption>The signboard: open Tue&ndash;Sun, 1 PM&ndash;1 AM</figcaption>
+              </figure>
+                  <figure class="shot shot-natural">
+                <img src="assets/images/coldbrew3.jpg" width="1200" height="1600" loading="lazy" alt="Iced coffee drinks and a powdered-sugar crinkle cookie on a plate" style="object-position:50% 72%" />
+                <figcaption>Iced drinks and the crinkle cookie</figcaption>
+              </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="ticket-stub" aria-label="Quick facts">
+            <div>Owner<b>Not publicly disclosed</b></div>
+            <div>Open<b>Tue&ndash;Sun, 1 PM&ndash;1 AM</b></div>
+            <div>Admission<b>Free to enter, pay per order</b></div>
+            <div>Drinks<b>PHP 130 to 210</b></div>
+          </aside>
+        </div>
+
+        <!-- ---------- ANALYSIS ---------- -->
+        <h3 class="sub-head reveal">Two lenses, two establishments</h3>
+
+        <div class="tabs reveal" data-tabs>
+          <p class="tabs-guide"><span class="tabs-guide-hand" aria-hidden="true">&#9758;</span> Choose a card to switch the analysis <span class="tabs-guide-sub">(click or tap)</span></p>
+          <div class="tablist" role="tablist" aria-label="Choose an establishment">
+            <button class="tab" role="tab" id="tab-binulig" aria-controls="panel-binulig" aria-selected="true" type="button">
+              <span class="tab-kicker">1 &middot; Public event</span>
+              <span class="tab-title">Binulig Festival</span>
+              <span class="tab-cue"><span class="cue-off">Click to view &rarr;</span><span class="cue-on">&#10003; Now viewing</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false" tabindex="-1" type="button">
+              <span class="tab-kicker">2 &middot; Private business</span>
+              <span class="tab-title">Cold Brew Caf&eacute;</span>
+              <span class="tab-cue"><span class="cue-off">Click to view &rarr;</span><span class="cue-on">&#10003; Now viewing</span></span>
+            </button>
+          </div>
+
+          <!-- Binulig panel -->
+          <div class="tab-panel" role="tabpanel" id="panel-binulig" aria-labelledby="tab-binulig">
+            <div class="lens">
+              <div class="lens-col lens-marx">
+                <h4>A. Marxist perspective</h4>
+                <dl class="qa">
+                  <div><dt>Who owns or controls it?</dt><dd>The City Government of Panabo organizes the festival (City Government of Panabo, 2025). What it celebrates is closely tied to the banana business: SunStar describes vast plantations and two privately operated ports that export fruit, and Dole Philippines is among the corporations honored in the city&rsquo;s Taboan Awards (SunStar Davao, n.d.). In a Marxist reading, the city hosts the party while the economy it celebrates is largely owned by companies.</dd></div>
+                  <div><dt>Who benefits most?</dt><dd>Officials gain visibility and the city gains attention as a festival host. Large companies are honored by the city, which is good publicity. Farmers and workers receive thanks, but I could not find any source on how the festival&rsquo;s gains are shared with them, so that part of my analysis is a question and not a finding.</dd></div>
+                  <div><dt>Class, labor and profit</dt><dd>Britannica explains that Marxism sees society as a struggle between &ldquo;nonworking owners&rdquo; and &ldquo;nonowning workers&rdquo; (Britannica, n.d.-a). The 2018 festival theme was Thanksgiving, Unity and Progress (PTV News, 2018). My reading is that a message of unity can also make differences in ownership harder to see.</dd></div>
+                  <div><dt>Is it equally accessible?</dt><dd>In my own experience, entrance is generally free, as are the fireworks displays and concerts, and the 2025 closing concert was free (City Government of Panabo, 2025). That makes the festival open to almost everyone. Joining competitions or traveling to the city may still cost families time and money, but that is my own inference and not something the sources report.</dd></div>
+                </dl>
+              </div>
+
+              <div class="lens-col lens-func">
+                <h4>B. Functionalist perspective</h4>
+                <dl class="qa">
+                  <div><dt>Contribution to the local economy</dt><dd>In 2014 the festival came with an Agri-Trade, Industry and Tourism Expo that showcased the city&rsquo;s products, and it was organized to celebrate harvests of banana, corn, palm oil and cacao (PIA XI, 2014). Functionalism looks at how such events support the economy.</dd></div>
+                  <div><dt>Employment and livelihood</dt><dd>The Agri-Village and expo give local producers a place to show their goods (City Government of Panabo, 2025; PIA XI, 2014). Short-term income for vendors and performers is my inference, as I did not find figures.</dd></div>
+                  <div><dt>Social interaction, tourism and development</dt><dd>The 2018 opening featured a street dance parade (<em>Sayaw sa Kadalanan</em>) and coincided with the city&rsquo;s Indigenous Peoples&rsquo; month (PTV News, 2018). The 2025 theme, &ldquo;Good Deeds for Nature, Strengthening Panaboans,&rdquo; ties the celebration to community goals (City Government of Panabo, 2025).</dd></div>
+                  <div><dt>Stability of the community</dt><dd>OpenStax explains that functionalists study how each part of society contributes to stability, and distinguishes manifest functions (intended) from latent ones (unintended) (Conerly et al., 2021). Britannica says Durkheim studied the collective conscience and social solidarity (Britannica, n.d.-b). Binulig&rsquo;s manifest function is thanksgiving and celebration; a latent function, in my reading, is keeping people connected to Panabo&rsquo;s shared identity as a banana city.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cafe panel -->
+          <div class="tab-panel" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe">
+            <div class="lens">
+              <div class="lens-col lens-marx">
+                <h4>A. Marxist perspective</h4>
+                <dl class="qa">
+                  <div><dt>Who owns or controls it?</dt><dd>It is a privately owned business, and its owner is not publicly disclosed. The owner controls the space, equipment, menu and prices, which are the means of production, while baristas and bakers sell their labor for wages.</dd></div>
+                  <div><dt>Who benefits most?</dt><dd>As a private business, the owner keeps the profit that remains after wages and costs. Customers benefit too, since they get a pleasant place and the food they like. For me that is the crinkle cookies. Pine and Gilmore&rsquo;s idea is that a business can charge for the experience around a product (Harvard Business School, 1998), which is the part of the price that is &ldquo;atmosphere.&rdquo;</dd></div>
+                  <div><dt>Class, labor and profit</dt><dd>Here the product is the experience itself. The signboard shows the shop is open until 1 AM, so someone has to work those late hours so that customers can relax. In Marxist terms, comfort is something people with spare income can pay for, while others choose a cheaper option. This is my own reading, based on what I saw as a customer.</dd></div>
+                  <div><dt>Is it equally accessible?</dt><dd>Anyone may walk in, but staying means buying. In my view, the place benefits mainly the people who appreciate this kind of caf&eacute; and can spend a little extra, especially fans of its crinkle cookies like me. For many families, the same money covers basic needs first, so I would say it is not equally accessible.</dd></div>
+                </dl>
+              </div>
+
+              <div class="lens-col lens-func">
+                <h4>B. Functionalist perspective</h4>
+                <dl class="qa">
+                  <div><dt>Contribution to the local economy</dt><dd>It keeps customers&rsquo; spending in Panabo and likely buys from suppliers of coffee, ingredients and packaging. I do not have records of its permits, taxes or suppliers, so this is an assumption.</dd></div>
+                  <div><dt>Employment and livelihood</dt><dd>A shop open from 1 PM to 1 AM needs staff to run the counter and kitchen, so it likely provides jobs, though I do not know how many. It also shows an example of small entrepreneurship.</dd></div>
+                  <div><dt>Social interaction, tourism and development</dt><dd>In my photos, groups sit together in the open-air courtyard under string lights, which shows it works as a place to meet and unwind. A city with more places like this can feel livelier to residents and visitors, though this is my own observation.</dd></div>
+                  <div><dt>Stability of the community</dt><dd>Using the manifest and latent function idea (Conerly et al., 2021), the caf&eacute;&rsquo;s manifest function is selling drinks and food. A latent function, in my reading, is giving people a shared place to hang out.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- COMPARE ---------- -->
+        <h3 class="sub-head reveal">Comparing the two perspectives</h3>
+
+        <div class="table-wrap reveal">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Question</th><th scope="col">Marxism</th><th scope="col">Functionalism</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Main focus</th><td>Conflict between those who own and those who work.</td><td>How each part keeps society working.</td></tr>
+              <tr><th scope="row">Binulig Festival</th><td>A celebration that thanks workers while the big profits stay with owners; unity can hide inequality.</td><td>A ritual that brings people together, supports trade and strengthens Panabo&rsquo;s identity.</td></tr>
+              <tr><th scope="row">Cold Brew Caf&eacute;</th><td>A business that sells an experience at a markup; only people with spending power fully enjoy it.</td><td>A small enterprise that provides jobs, income and a social space for young people.</td></tr>
+              <tr><th scope="row">Who benefits?</th><td>Mostly owners and the already advantaged.</td><td>The whole community, in different ways.</td></tr>
+              <tr><th scope="row">Blind spot</th><td>Can overlook real shared benefits such as free events and jobs.</td><td>Can overlook who gets less and whose voice is missing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="reveal" style="margin-top: 28px; max-width: 52rem;">The two views do not cancel each other. Functionalism explains why the festival and the caf&eacute; are valuable to the city, and Marxism asks the harder follow-up: valuable to <em>whom</em>, and at whose cost?</p>
+
+        <!-- ---------- VERDICT ---------- -->
+        <h3 class="sub-head reveal">My take</h3>
+
+        <div class="verdict reveal">
+          <div>
+            <div class="bubble">
+              <span class="bubble-label">My position</span>
+              In my view, the experience economy in Panabo <strong>benefits the community unevenly</strong>. Some benefits are broad, like a free closing concert and a place to gather. But I think the largest gains go to people with capital, connections or spending power. The festival is a thanksgiving for the harvest, yet I suspect officials and larger businesses gain the most attention from it, although I could not find data to confirm this. The caf&eacute; is a good place that many people love, myself included, but its experience is really for those who can pay for it.
+            </div>
+            <p class="bubble-by">&mdash; Seth</p>
+            <p style="margin-top: 28px;">SunStar Davao reported that the city government announced on September 28, 2026 that the 2026 Binulig Festival was postponed &ldquo;until further notice,&rdquo; with no reason given (SunStar Davao, 2026). To me, that shows how the festival&rsquo;s schedule depends on decisions made by the city government.</p>
+          </div>
+
+          <div class="card">
+            <h4>What would make it fairer</h4>
+            <ul class="verdict-list">
+              <li><span>Keep the main festival events free so that no family is priced out.</span></li>
+              <li><span>Reserve booths and low fees for small farmers, cooperatives and micro-entrepreneurs.</span></li>
+              <li><span>Put plantation workers and farmers on the program, not just in the thank-you speech.</span></li>
+              <li><span>Encourage cafés and shops to buy from local suppliers and to pay fair wages.</span></li>
+              <li><span>Publish how festival funds are spent. (These suggestions are my own.)</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="seam seam-vintage-paper" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         REFERENCES
+         ===================================================== -->
+    <section class="section section-paper" id="references" data-theme="paper">
+      <div class="container">
+
+        <header class="part-head part-head-simple reveal">
+          <div class="part-titles">
+            <span class="part-label">Where the facts come from</span>
+            <h2>Sources</h2>
+          </div>
+        </header>
+
+        <details class="sources-box reveal" id="sources-box">
+          <summary class="sources-toggle">
+            <span class="sources-toggle-text">
+              <span class="when-closed">Show sources</span>
+              <span class="when-open">Hide sources</span>
+            </span>
+            <span class="sources-count">26 sources</span>
+            <svg class="sources-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="sources-body">
+        <h3 class="refs-group">Cartoons</h3>
+        <ol class="refs">
+          <li>Inquirer Entertainment. (2020). <em>Darna: Ageless, all-media at 70</em>. Philippine Daily Inquirer. <a href="https://entertainment.inquirer.net/?p=376578" target="_blank" rel="noopener noreferrer">https://entertainment.inquirer.net/?p=376578</a></li>
+          <li>ABS-CBN. (n.d.). <em>10 things you may not know about Darna</em>. <a href="https://www.abs-cbn.com/articles-news/10-things-you-may-not-know-about-darna-17525" target="_blank" rel="noopener noreferrer">https://www.abs-cbn.com/articles-news/10-things-you-may-not-know-about-darna-17525</a></li>
+          <li>ABS-CBN. (2021). <em>7 lessons your kids can learn from Darna, Captain Barbell and Lastikman</em>. ABS-CBN Corporate Newsroom. <a href="https://corporate.abs-cbn.com/newsroom/listicles/2021/11/22/7-lessons-your-kids-can-learn-from-darna-captain?lang=en" target="_blank" rel="noopener noreferrer">https://corporate.abs-cbn.com/newsroom/listicles/2021/11/22/7-lessons-your-kids-can-learn-from-darna-captain?lang=en</a></li>
+          <li>ABS-CBN. (2022). <em>Hero City Kids Force on A2Z, Kapamilya Channel</em> [News release]. ABS-CBN Corporate Newsroom. <a href="https://corporate.abs-cbn.com/newsroom/news-releases/2022/9/4/hero-city-kids-force-on-a2z-kapcha-kol?lang=en" target="_blank" rel="noopener noreferrer">https://corporate.abs-cbn.com/newsroom/news-releases/2022/9/4/hero-city-kids-force-on-a2z-kapcha-kol?lang=en</a></li>
+          <li>Lo, R. (2005, April 4). How Carlo J. created Panday. <em>The Philippine Star</em>. <a href="https://www.philstar.com/entertainment/2005/04/04/272605/entertainment" target="_blank" rel="noopener noreferrer">https://www.philstar.com/entertainment/2005/04/04/272605/entertainment</a></li>
+          <li>Inquirer Entertainment. (2011). <em>&lsquo;Panday&rsquo; animator to get his due&ndash;finally</em>. Philippine Daily Inquirer. <a href="https://entertainment.inquirer.net/?p=19519" target="_blank" rel="noopener noreferrer">https://entertainment.inquirer.net/?p=19519</a></li>
+          <li>Philippine Center New York. (n.d.). <em>Gerry Garcia</em>. <a href="https://philippinecenterny.com/gerry-garcia/" target="_blank" rel="noopener noreferrer">https://philippinecenterny.com/gerry-garcia/</a></li>
+
+          <li>SunStar Cebu. (n.d.). <em>Honoring the life and work of Filipino &lsquo;Komiks King&rsquo;, Carlo J. Caparas</em>. <a href="https://www.sunstar.com.ph/cebu/honoring-the-life-and-work-of-filipino-komiks-king-carlo-j-caparas" target="_blank" rel="noopener noreferrer">https://www.sunstar.com.ph/cebu/honoring-the-life-and-work-of-filipino-komiks-king-carlo-j-caparas</a></li>
+          <li>National Commission for Culture and the Arts. (n.d.). <em>Darna flies high over at CCP</em>. <a href="https://ncca.gov.ph/about-culture-and-arts/in-focus/darna-flies-high-over-at-ccp/" target="_blank" rel="noopener noreferrer">https://ncca.gov.ph/about-culture-and-arts/in-focus/darna-flies-high-over-at-ccp/</a></li>
+        </ol>
+
+        <h3 class="refs-group">Music</h3>
+        <ol class="refs">
+          <li>Tribune. (2023, December 22). <em>Meet Baguio pride Cup of Joe</em>. Daily Tribune. <a href="https://tribune.net.ph/2023/12/22/meet-baguio-pride-cup-of-joe" target="_blank" rel="noopener noreferrer">https://tribune.net.ph/2023/12/22/meet-baguio-pride-cup-of-joe</a></li>
+          <li>Tribune. (2025, January 19). <em>The sound of Cup of Joe</em>. Daily Tribune. <a href="https://tribune.net.ph/2025/01/19/the-sound-of-cup-of-joe" target="_blank" rel="noopener noreferrer">https://tribune.net.ph/2025/01/19/the-sound-of-cup-of-joe</a></li>
+          <li>The Philippine Star. (2025, December 30). <em>Cup of Joe is top act of 2025</em>. <a href="https://www.philstar.com/entertainment/2025/12/30/2497562/cup-joe-top-act-2025" target="_blank" rel="noopener noreferrer">https://www.philstar.com/entertainment/2025/12/30/2497562/cup-joe-top-act-2025</a></li>
+          <li>Billboard Philippines. (2025). <em>From Baguio to beyond: Cup of Joe&rsquo;s unstoppable year</em>. Syndicated by Yahoo Entertainment. <a href="https://www.yahoo.com/entertainment/music/articles/baguio-beyond-cup-joe-unstoppable-040000067.html" target="_blank" rel="noopener noreferrer">https://www.yahoo.com/entertainment/music/articles/baguio-beyond-cup-joe-unstoppable-040000067.html</a></li>
+          <li>Britannica. (n.d.). <em>One Direction</em>. Encyclopaedia Britannica. <a href="https://britannica.com/topic/One-Direction" target="_blank" rel="noopener noreferrer">https://britannica.com/topic/One-Direction</a></li>
+          <li>American Songwriter. (n.d.-a). <em>The meaning behind &ldquo;Story of My Life,&rdquo; a turning point for One Direction</em>. <a href="https://americansongwriter.com/the-meaning-behindstory-of-my-life-a-turning-point-for-one-direction/" target="_blank" rel="noopener noreferrer">https://americansongwriter.com/the-meaning-behindstory-of-my-life-a-turning-point-for-one-direction/</a></li>
+          <li>Manila Bulletin. (2023, March). <em>Cup of Joe on the verge of a breakthrough</em>. <a href="https://mb.com.ph/2023/3/24/cup-of-joe-on-the-verge-of-a-breakthrough" target="_blank" rel="noopener noreferrer">https://mb.com.ph/2023/3/24/cup-of-joe-on-the-verge-of-a-breakthrough</a></li>
+          <li>American Songwriter. (n.d.-b). <em>The meaning behind One Direction&rsquo;s nostalgic &ldquo;Night Changes&rdquo;</em>. <a href="https://americansongwriter.com/the-meaning-behind-one-directions-nostalgic-night-changes" target="_blank" rel="noopener noreferrer">https://americansongwriter.com/the-meaning-behind-one-directions-nostalgic-night-changes</a></li>
+        </ol>
+
+        <h3 class="refs-group">Panabo</h3>
+        <ol class="refs">
+          <li>City Government of Panabo. (2025, October 14). <em>Celebration of the 13th Binulig Festival in Panabo successfully held</em>. <a href="https://panabocity.gov.ph/celebration-of-the-13th-binulig-festival-in-panabo-successfully-held/" target="_blank" rel="noopener noreferrer">https://panabocity.gov.ph/celebration-of-the-13th-binulig-festival-in-panabo-successfully-held/</a></li>
+          <li>SunStar Davao. (2026). <em>Panabo postpones Binulig Festival 2026</em>. <a href="https://www.sunstar.com.ph/davao/panabo-postpones-binulig-festival-2026" target="_blank" rel="noopener noreferrer">https://www.sunstar.com.ph/davao/panabo-postpones-binulig-festival-2026</a></li>
+          <li>SunStar Davao. (n.d.). <em>A decade and a half of resilience, shared progress, and transformation</em>. <a href="https://www.sunstar.com.ph/davao/feature/a-decade-and-a-half-of-resilience-shared-progress-and-transformation-2" target="_blank" rel="noopener noreferrer">https://www.sunstar.com.ph/davao/feature/a-decade-and-a-half-of-resilience-shared-progress-and-transformation-2</a></li>
+          <li>PTV News. (2018, October 16). <em>Andanar calls for unity during Panabo&rsquo;s &lsquo;Binulig Festival&rsquo;</em>. People&rsquo;s Television Network. <a href="https://ptvnews.ph/andanar-calls-for-unity-during-panabos-binulig-festival/" target="_blank" rel="noopener noreferrer">https://ptvnews.ph/andanar-calls-for-unity-during-panabos-binulig-festival/</a></li>
+          <li>PIA XI. (2014, November 2). <em>2nd Binulig Festival continues amidst bad weather</em>. Philippine Information Agency, Davao Region. <a href="https://pia11davao.blogspot.com/2014/11/2nd-binulig-festival-continues-amidst.html" target="_blank" rel="noopener noreferrer">https://pia11davao.blogspot.com/2014/11/2nd-binulig-festival-continues-amidst.html</a></li>
+          <li>Harvard Business School. (1998). <em>The experience economy</em> (B. J. Pine II &amp; J. H. Gilmore). HBS Working Knowledge. <a href="https://hbswk.hbs.edu/archive/the-experience-economy" target="_blank" rel="noopener noreferrer">https://hbswk.hbs.edu/archive/the-experience-economy</a></li>
+          <li>Conerly, T., Holmes, K., &amp; Tamang, A. L. (2021). Theoretical perspectives in sociology. In <em>Introduction to Sociology 3e</em> (Section 1.3). OpenStax. <a href="https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology" target="_blank" rel="noopener noreferrer">https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology</a></li>
+          <li>Britannica. (n.d.-a). <em>Marxism</em> [Summary]. Encyclopaedia Britannica. <a href="https://www.britannica.com/summary/Marxism" target="_blank" rel="noopener noreferrer">https://www.britannica.com/summary/Marxism</a></li>
+          <li>Britannica. (n.d.-b). <em>&Eacute;mile Durkheim</em> [Summary]. Encyclopaedia Britannica. <a href="https://www.britannica.com/summary/Emile-Durkheim" target="_blank" rel="noopener noreferrer">https://www.britannica.com/summary/Emile-Durkheim</a></li>
+        </ol>
+
+        <h3 class="refs-group">Image credits</h3>
+        <ul class="refs refs-plain">
+          <li>Binulig Festival photos: Panabo City Information Office and Rodmar Castillo.</li>
+          <li>Cold Brew Caf&eacute; photos: Seth Corbera.</li>
+          <li>Posters, concept art, cover art and band photos of Panday, Darna, Cup of Joe and One Direction belong to their respective artists, studios and labels, and are used here for educational purposes only.</li>
+        </ul>
+
+        <p class="refs-note">Analysis and opinions on this page are my own. Facts come from the sources listed above.</p>
+
+
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= AUTHOR + FOOTER ================= -->
+  <footer class="site-footer" id="author" data-theme="paper">
+    <div class="container">
+
+      <div class="credits">
+        <div class="credits-photo">
+          <img src="assets/images/seth-560.webp" width="560" height="700" loading="lazy" alt="Seth Corbera" />
+        </div>
+
+        <div>
+          <p class="sticker">About me</p>
+          <h2 style="margin-top: 14px;">Seth Augustine J. Corbera</h2>
+          <p>3rd-year BS Information Technology student at Davao Del Norte State College who builds web systems with PHP, Laravel, Flask, Java, Python and MySQL. Executive Secretary of the Institute of Computing Local Student Government, and a member of the AWS Learning Club and CODEX.</p>
+        </div>
+
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:sethcorbera@gmail.com">
+              <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span><span class="c-label">Email</span><span class="c-value">sethcorbera@gmail.com</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SethAugustineCorbera" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
+              <span><span class="c-label">GitHub</span><span class="c-value">SethAugustineCorbera</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/sethaugustine.corbera/" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>
+              <span><span class="c-label">Facebook</span><span class="c-value">sethaugustine.corbera</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bar">
+        <p>&copy; 2026 Seth Augustine J. Corbera</p>
+        <a class="footer-top" href="#home"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Quick navigation bar (phones and small tablets only) -->
+  <nav class="bottom-nav" id="bottomNav" style="--i: 0" aria-label="Quick navigation">
+    <span class="mini-title" id="miniTitle" aria-hidden="true"></span>
+    <span class="mini-disc" aria-hidden="true"><img src="" alt="" /></span>
+    <div class="bn-slider" aria-hidden="true">
+      <svg class="bn-notch" viewBox="0 0 92 34" preserveAspectRatio="none"><path d="M0 34 C16 34 22 0 46 0 C70 0 76 34 92 34 Z"/></svg>
+      <span class="bn-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.8-8 10.7-8 10.7z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <span class="bn-line"></span>
+    </div>
+    <ul class="bn-row">
+        <li><a href="#home" data-i="0" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a></li>
+        <li><a href="#cartoons" data-i="1" aria-label="Cartoons" title="Cartoons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.8-8 10.7-8 10.7z"/></svg></a></li>
+        <li><a href="#music" data-i="2" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></a></li>
+        <li><a href="#panabo" data-i="3" aria-label="Panabo" title="Panabo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></li>
+        <li><a href="#author" data-i="4" aria-label="About" title="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a></li>
+    </ul>
+  </nav>
+
+</body>
+</html>
