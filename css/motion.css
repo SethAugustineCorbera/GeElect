@@ -1,0 +1,158 @@
+/* =========================================================
+   Motion: living backgrounds, neon outline, pop-up animations.
+   Everything here is decoration and is switched off for people
+   who ask their device for reduced motion.
+   ========================================================= */
+
+/* ---------- Ambient background layers ---------- */
+.ambient {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cover, .section { position: relative; }
+.section > .container, .cover-inner { position: relative; z-index: 1; }
+.ambient > * { position: absolute; will-change: transform; }
+
+/* shared drift: shapes wander slowly up, down and sideways, spread over the
+   whole height of the section */
+@keyframes drift-around {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); }
+  to   { transform: translate3d(var(--sway, 30px), -150px, 0) rotate(calc(var(--r0, 0deg) + 140deg)); }
+}
+.amb-rise { top: var(--y, 50%); opacity: var(--o, 0.85); animation: drift-around var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate; }
+.ambient svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* comic: stickers floating up */
+.ambient-comic > * { width: var(--s, 38px); height: var(--s, 38px); }
+.ambient-comic svg { filter: drop-shadow(2px 2px 0 rgba(22, 19, 15, 0.9)); }
+
+/* retro: neon outlines + a moving grid floor */
+.ambient-retro > * { width: var(--s, 40px); height: var(--s, 40px); color: var(--c, #19d3e6); }
+.ambient-retro svg { filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor); }
+.ambient-retro::after {
+  content: "";
+  position: absolute; left: -20%; right: -20%; bottom: 0; height: 46%;
+  background:
+    linear-gradient(rgba(25, 211, 230, 0.35) 1px, transparent 1px) 0 0 / 100% 56px,
+    linear-gradient(90deg, rgba(255, 61, 139, 0.3) 1px, transparent 1px) 0 0 / 72px 100%;
+  transform: perspective(380px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  animation: grid-run 3.2s linear infinite;
+  -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 40%, transparent 100%);
+          mask-image: linear-gradient(0deg, transparent 0%, #000 40%, transparent 100%);
+  opacity: 0.55;
+}
+@keyframes grid-run { to { background-position: 0 56px, 0 0; } }
+
+/* vintage: dust motes + warm light leaks */
+.ambient-vintage .mote {
+  width: var(--s, 4px); height: var(--s, 4px);
+  border-radius: 50%;
+  background: rgba(92, 64, 32, 0.5);
+  filter: blur(0.4px);
+}
+.ambient-vintage .leak {
+  width: 46vw; height: 46vw; max-width: 640px; max-height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(222, 158, 74, 0.28), transparent 65%);
+  animation: leak-move 26s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes leak-move {
+  from { transform: translate3d(-6vw, 0, 0) scale(0.9); }
+  to   { transform: translate3d(10vw, 8vh, 0) scale(1.15); }
+}
+
+/* cover: soft colour blobs */
+.ambient-cover .blob {
+  width: var(--s, 320px); height: var(--s, 320px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c, rgba(255, 196, 36, 0.35)), transparent 68%);
+  animation: leak-move 18s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+/* fewer particles on small screens */
+@media (max-width: 820px) {
+  .ambient > :nth-child(n+11) { display: none; }
+  .ambient-retro::after { height: 30%; }
+}
+
+/* ---------- Neon outline that circles the song cards ---------- */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.theme-retro .tracklist { position: relative; }
+.theme-retro .tracklist::before,
+.theme-retro .tracklist::after {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: 9px;
+  padding: 3px;
+  background: conic-gradient(from var(--ang), transparent 0 52%, var(--accent, #19d3e6) 72%, #fff 86%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ang-spin 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+.theme-retro .tracklist::after { filter: blur(9px); opacity: 0.85; }
+@keyframes ang-spin { to { --ang: 360deg; } }
+
+/* ---------- Reveal on scroll: a different feel per part ---------- */
+.js .theme-comic .reveal { transform: translateY(24px) scale(0.9) rotate(-1.5deg); }
+.js .theme-comic .reveal.is-in { transform: none; transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.js .theme-retro .reveal { transform: translateX(-28px); filter: blur(6px); }
+.js .theme-retro .reveal.is-in { transform: none; filter: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; }
+.js .theme-vintage .reveal { transform: translateY(16px); filter: blur(3px) sepia(0.6); }
+.js .theme-vintage .reveal.is-in { transform: none; filter: none; transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease; }
+
+/* ---------- Pop-ups, each with its own entrance ---------- */
+/* player panel: unfolds from the disc, then its rows rise in one by one */
+.np-panel { transform-origin: 90% 0; animation: panel-unfold 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes panel-unfold {
+  from { opacity: 0; transform: scale(0.55) rotate(-5deg) translateY(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+.np-panel > * { animation: rise-in 0.45s ease both; }
+.np-panel > :nth-child(2) { animation-delay: 0.08s; }
+.np-panel > :nth-child(3) { animation-delay: 0.16s; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 820px) {
+  .np-panel { transform-origin: 85% 100%; animation-name: panel-up; }
+  @keyframes panel-up {
+    from { opacity: 0; transform: translateY(30px) scale(0.8); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* volume popover: slides out of the speaker like a drawer */
+.vol-pop { transform-origin: right center; animation: drawer-out 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes drawer-out {
+  from { clip-path: inset(0 0 0 100% round 999px); opacity: 0; }
+  to   { clip-path: inset(0 0 0 0 round 999px); opacity: 1; }
+}
+
+/* lens / establishment panels */
+.js .theme-vintage .tab-panel:not([hidden]) { transform-origin: left center; animation: page-turn 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes page-turn {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-14deg) translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* sources: unrolls like a scroll */
+.sources-box[open] .sources-body { animation: scroll-down 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes scroll-down {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(-12px); }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+}
+
+/* now-playing pill + disc */
+.np-chip { animation: np-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.bottom-nav.is-playing .mini-disc { animation: disc-spin 3s linear infinite, disc-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes disc-pop { from { scale: 0.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient { display: none; }
+  .theme-retro .tracklist::before, .theme-retro .tracklist::after { animation: none; }
+  .np-panel, .np-panel > *, .vol-pop, .sources-box[open] .sources-body, .js .theme-vintage .tab-panel:not([hidden]), .np-chip { animation: none !important; }
+  .js .theme-comic .reveal, .js .theme-retro .reveal, .js .theme-vintage .reveal { filter: none; transform: none; }
+}

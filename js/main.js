@@ -115,9 +115,12 @@ function setupReveal() {
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
+      /* play the entrance every time the block scrolls into view, and reset
+         once it is off screen so it can play again on the way back */
       if (entry.isIntersecting) {
         entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
+      } else {
+        entry.target.classList.remove('is-in');
       }
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
@@ -548,6 +551,89 @@ function setupSources() {
 }
 
 
+/* ---------- 9. AMBIENT BACKGROUNDS ----------
+   Adds slow, decorative moving shapes behind each part. They are hidden
+   from screen readers and switched off when reduced motion is requested. */
+function setupAmbient() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#ffc424" stroke="#16130f" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var BOLT = '<svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L9.5 22 19 10h-6z" fill="#d5362c" stroke="#16130f" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var DOTS = '<svg viewBox="0 0 24 24"><g fill="#2b6fd6" stroke="#16130f" stroke-width="1.2"><circle cx="6" cy="6" r="3"/><circle cx="17" cy="9" r="3.6"/><circle cx="8" cy="17" r="3.2"/></g></svg>';
+  var RING = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#ffc424" stroke-width="3"/><circle cx="12" cy="12" r="8" fill="none" stroke="#16130f" stroke-width="1" /></svg>';
+  var comic = [STAR, BOLT, DOTS, RING, STAR, BOLT, DOTS, STAR, RING, BOLT, STAR, DOTS];
+
+  var N = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+  var retro = [
+    N + '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+    N + '<path d="M12 3 22 20H2z"/></svg>',
+    N + '<circle cx="12" cy="12" r="8"/></svg>',
+    N + '<path d="M12 4v16M4 12h16"/></svg>',
+    N + '<rect x="4" y="4" width="16" height="16" rx="2"/></svg>',
+    N + '<path d="M12 21s-8-4.9-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.8-8 10.7-8 10.7z"/></svg>',
+    N + '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+    N + '<path d="M12 3 22 20H2z"/></svg>'
+  ];
+  var neon = ['#19d3e6', '#ff3d8b', '#ffd23f', '#9b6bff'];
+
+  /* fixed "random" positions so the layout is the same every visit */
+  var xs = [6, 17, 29, 41, 53, 64, 75, 86, 94, 12, 36, 70];
+  function pick(a, i) { return a[i % a.length]; }
+
+  function layer(host, kind) {
+    var box = document.createElement('div');
+    box.className = 'ambient ambient-' + kind;
+    box.setAttribute('aria-hidden', 'true');
+    host.insertBefore(box, host.firstChild);
+    return box;
+  }
+  function add(box, cls, html, style) {
+    var el = document.createElement('span');
+    el.className = cls;
+    if (html) el.innerHTML = html;
+    el.style.cssText = style;
+    box.appendChild(el);
+  }
+
+  var cartoons = document.getElementById('cartoons');
+  if (cartoons) {
+    var b1 = layer(cartoons, 'comic');
+    for (var i = 0; i < 18; i++) {
+      add(b1, 'amb-rise', pick(comic, i),
+        'left:' + pick(xs, i) + '%;top:' + ((i * 37 + 8) % 90 + 3) + '%;--s:' + (26 + (i * 7) % 26) + 'px;--dur:' + (20 + (i * 3) % 14) + 's;--delay:-' + (i * 2.3).toFixed(1) + 's;--sway:' + ((i % 2 ? 1 : -1) * (24 + i * 4)) + 'px;--r0:' + (i * 23 % 60 - 30) + 'deg;--o:.85');
+    }
+  }
+
+  var music = document.getElementById('music');
+  if (music) {
+    var b2 = layer(music, 'retro');
+    for (var k = 0; k < 14; k++) {
+      add(b2, 'amb-rise', pick(retro, k),
+        'left:' + pick(xs, k + 3) + '%;top:' + ((k * 41 + 6) % 88 + 4) + '%;--s:' + (28 + (k * 9) % 30) + 'px;--c:' + pick(neon, k) + ';--dur:' + (24 + (k * 4) % 16) + 's;--delay:-' + (k * 3.1).toFixed(1) + 's;--sway:' + ((k % 2 ? 1 : -1) * (30 + k * 5)) + 'px;--r0:' + (k * 31 % 50 - 25) + 'deg;--o:.7');
+    }
+  }
+
+  var pan = document.getElementById('panabo');
+  if (pan) {
+    var b3 = layer(pan, 'vintage');
+    add(b3, 'leak', '', 'left:-8vw;top:4%;--delay:0s');
+    add(b3, 'leak', '', 'right:-10vw;top:46%;--delay:-9s');
+    for (var m = 0; m < 22; m++) {
+      add(b3, 'mote amb-rise', '',
+        'left:' + pick(xs, m + 5) + '%;top:' + ((m * 29 + 5) % 92 + 3) + '%;--s:' + (3 + (m * 5) % 5) + 'px;--dur:' + (30 + (m * 5) % 22) + 's;--delay:-' + (m * 4.7).toFixed(1) + 's;--sway:' + ((m % 2 ? 1 : -1) * (14 + m * 3)) + 'px;--o:.55');
+    }
+  }
+
+  var cover = document.querySelector('.cover');
+  if (cover) {
+    var b4 = layer(cover, 'cover');
+    add(b4, 'blob', '', 'left:-6%;top:8%;--s:380px;--c:rgba(255,196,36,.38);--delay:0s');
+    add(b4, 'blob', '', 'right:-4%;top:40%;--s:320px;--c:rgba(213,54,44,.26);--delay:-7s');
+    add(b4, 'blob', '', 'left:38%;bottom:-8%;--s:300px;--c:rgba(43,111,214,.22);--delay:-12s');
+  }
+}
+
+
 document.addEventListener('DOMContentLoaded', function () {
   setupMobileMenu();
   setupProgress();
@@ -556,6 +642,7 @@ document.addEventListener('DOMContentLoaded', function () {
   setupTabs();
   setupPlayers();
   setupSources();
+  setupAmbient();
   setupBottomNav();
   setupReveal();
 });
