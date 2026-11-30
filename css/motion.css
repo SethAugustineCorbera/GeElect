@@ -10,8 +10,8 @@
   overflow: hidden;
   pointer-events: none;
 }
-.cover, .section { position: relative; }
-.section > .container, .cover-inner { position: relative; z-index: 1; }
+.cover, .section, .contents, .site-footer { position: relative; }
+.section > .container, .cover-inner, .contents > .container, .site-footer > .container { position: relative; z-index: 1; }
 .ambient > * { position: absolute; will-change: transform; }
 
 /* shared drift: shapes wander slowly up, down and sideways, spread over the
@@ -77,6 +77,9 @@
   .ambient-retro::after { height: 30%; }
 }
 
+/* the footer's stickers are sized inline */
+.ambient-cover .ambient-comic-item svg { filter: drop-shadow(2px 2px 0 rgba(22, 19, 15, 0.9)); }
+
 /* ---------- Neon outline that circles the song cards ---------- */
 @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .theme-retro .tracklist { position: relative; }
@@ -104,6 +107,37 @@
 .js .theme-retro .reveal.is-in { transform: none; filter: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; }
 .js .theme-vintage .reveal { transform: translateY(16px); filter: blur(3px) sepia(0.6); }
 .js .theme-vintage .reveal.is-in { transform: none; filter: none; transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease; }
+
+/* cover: staggered pop, title lines slide in, photo tilts into place */
+.js .cover .reveal { transform: none; translate: 0 30px; scale: 0.94; transition-delay: var(--d, 0s); }
+.js .cover .reveal.is-in { translate: 0 0; scale: 1; transition: opacity 0.6s ease var(--d, 0s), translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s), scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s); }
+.js .cover .cover-title .line.reveal { translate: -50px 0; scale: 1; }
+.js .cover .cover-figure.reveal { translate: 40px 0; rotate: 6deg; scale: 0.85; }
+.js .cover .cover-figure.reveal.is-in { rotate: 0deg; }
+.cover-photo { animation: float-y 7s ease-in-out infinite; }
+.burst { animation: burst-wobble 3.4s ease-in-out infinite; }
+@keyframes float-y { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes burst-wobble { 0%, 100% { rotate: -4deg; scale: 1; } 50% { rotate: 5deg; scale: 1.08; } }
+
+/* contents cards flip up in order; hover lift still works */
+.js .toc-card.reveal { transform: none; translate: 0 40px; rotate: -2deg; transform-origin: top center; transition-delay: var(--d, 0s); }
+.js .toc-card.reveal.is-in { translate: 0 0; rotate: 0deg; transition: opacity 0.5s ease var(--d, 0s), translate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s), rotate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s), transform 0.2s ease, box-shadow 0.2s ease; }
+
+/* footer / about: rise with a soft blur */
+.js .site-footer .reveal { transform: none; translate: 0 24px; filter: blur(4px); transition-delay: var(--d, 0s); }
+.js .site-footer .reveal.is-in { translate: 0 0; filter: none; transition: opacity 0.7s ease var(--d, 0s), translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s), filter 0.7s ease var(--d, 0s); }
+
+/* sources / paper part: slide in from the side */
+.js .section-paper .reveal { transform: translateX(-24px); }
+.js .section-paper .reveal.is-in { transform: none; transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* small hover life on interactive things everywhere */
+.btn, .sticker { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s; }
+.btn:hover { transform: translateY(-3px) rotate(-1deg); }
+.sticker:hover { transform: rotate(-3deg) scale(1.05); }
+.credits-photo img, .shot img { transition: transform 0.5s ease; }
+.credits-photo:hover img, .shot:hover img { transform: scale(1.04); }
+.shot, .credits-photo { overflow: hidden; }
 
 /* ---------- Pop-ups, each with its own entrance ---------- */
 /* player panel: unfolds from the disc, then its rows rise in one by one */
@@ -154,5 +188,6 @@
   .ambient { display: none; }
   .theme-retro .tracklist::before, .theme-retro .tracklist::after { animation: none; }
   .np-panel, .np-panel > *, .vol-pop, .sources-box[open] .sources-body, .js .theme-vintage .tab-panel:not([hidden]), .np-chip { animation: none !important; }
-  .js .theme-comic .reveal, .js .theme-retro .reveal, .js .theme-vintage .reveal { filter: none; transform: none; }
+  .js .theme-comic .reveal, .js .theme-retro .reveal, .js .theme-vintage .reveal, .js .cover .reveal, .js .toc-card.reveal, .js .site-footer .reveal, .js .section-paper .reveal { filter: none; transform: none; translate: none; rotate: none; scale: none; }
+  .cover-photo, .burst { animation: none; }
 }

@@ -31,3 +31,4 @@ Facts cite free, trusted sources (news outlets, government pages, Britannica, Op
 - Volume: a small speaker button appears on the right of the song that is playing and opens a slider.
 - Clicking the spinning disc (header chip on desktop, floating disc on phones) opens a small control panel with pause/play, a song-position slider and a volume slider.
 - `css/motion.css` + `setupAmbient()` in main.js: living backgrounds (comic stickers, neon shapes and a moving grid, dust and light leaks, cover blobs), a rotating neon outline on the song cards, and a different pop-up animation for the player panel, volume slider, lens panels and sources. All of it is switched off for visitors who prefer reduced motion.
+- Scroll entrances now cover the cover, contents cards, sources and footer too, each with its own style, and they replay when you scroll back.

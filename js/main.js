@@ -102,6 +102,28 @@ function setupActiveLink() {
 }
 
 
+/* ---------- 4b. AUTO REVEAL ----------
+   Gives the cover, contents cards and footer the same scroll entrance as the
+   rest of the page, with a small stagger between neighbours. */
+function setupAutoReveal() {
+  var groups = [
+    '.cover-meta, .cover-title .line, .cover-sub, .cover-actions, .cover-figure',
+    '.contents-head, .toc-card',
+    '.credits-photo, .credits > div:last-child > *, .footer-bar'
+  ];
+  groups.forEach(function (sel) {
+    var n = 0, lastParent = null;
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.classList.contains('reveal') || el.closest('.reveal')) return;
+      if (el.parentNode !== lastParent) { n = 0; lastParent = el.parentNode; }
+      el.classList.add('reveal');
+      el.style.setProperty('--d', Math.min(n, 6) * 0.09 + 's');
+      n++;
+    });
+  });
+}
+
+
 /* ---------- 4. REVEAL ON SCROLL ---------- */
 function setupReveal() {
   var items = document.querySelectorAll('.reveal');
@@ -624,6 +646,31 @@ function setupAmbient() {
     }
   }
 
+  var toc = document.getElementById('contents');
+  if (toc) {
+    var b5 = layer(toc, 'comic');
+    for (var t = 0; t < 8; t++) {
+      add(b5, 'amb-rise', pick(comic, t + 2),
+        'left:' + pick(xs, t + 1) + '%;top:' + ((t * 43 + 10) % 84 + 6) + '%;--s:' + (30 + (t * 9) % 26) + 'px;--dur:' + (18 + (t * 3) % 12) + 's;--delay:-' + (t * 2.1).toFixed(1) + 's;--sway:' + ((t % 2 ? 1 : -1) * (22 + t * 4)) + 'px;--r0:' + (t * 29 % 60 - 30) + 'deg;--o:.8');
+    }
+  }
+
+  var refs = document.getElementById('references');
+  if (refs) {
+    var b6 = layer(refs, 'vintage');
+    for (var r = 0; r < 12; r++) {
+      add(b6, 'mote amb-rise', '',
+        'left:' + pick(xs, r + 2) + '%;top:' + ((r * 31 + 7) % 90 + 3) + '%;--s:' + (3 + (r * 5) % 5) + 'px;--dur:' + (28 + (r * 5) % 20) + 's;--delay:-' + (r * 4.1).toFixed(1) + 's;--sway:' + ((r % 2 ? 1 : -1) * (14 + r * 3)) + 'px;--o:.5');
+    }
+  }
+
+  var foot = document.getElementById('author');
+  if (foot) {
+    var b7 = layer(foot, 'cover');
+    add(b7, 'blob', '', 'left:-6%;top:-10%;--s:340px;--c:rgba(255,196,36,.3);--delay:0s');
+    add(b7, 'blob', '', 'right:-6%;bottom:-14%;--s:360px;--c:rgba(213,54,44,.2);--delay:-8s');
+  }
+
   var cover = document.querySelector('.cover');
   if (cover) {
     var b4 = layer(cover, 'cover');
@@ -644,5 +691,6 @@ document.addEventListener('DOMContentLoaded', function () {
   setupSources();
   setupAmbient();
   setupBottomNav();
+  setupAutoReveal();
   setupReveal();
 });
