@@ -75,8 +75,6 @@ function setupBottomNav() {
   document.querySelectorAll('.bottom-nav a[data-i]').forEach(function (a) {
     a.addEventListener('click', function () { setBubble(a.getAttribute('data-i')); });
   });
-  var mini = document.querySelector('#bottomNav .mini-disc');
-  if (mini) mini.addEventListener('click', function () { var m = document.getElementById('music'); if (m) m.scrollIntoView({ behavior: 'smooth' }); });
 }
 
 function setupActiveLink() {
@@ -224,7 +222,8 @@ function setupPlayers() {
       u.slider.setAttribute('aria-valuetext', silent ? 'Muted' : pct + ' percent');
       u.mute.innerHTML = silent ? ICON_MUTE : ICON_VOL;
       u.mute.setAttribute('aria-label', silent ? 'Unmute' : 'Mute');
-      u.mute.setAttribute('aria-pressed', String(silent));
+      if (u.btn) u.btn.innerHTML = silent ? ICON_MUTE : ICON_VOL;
+      u.pct.textContent = silent ? 'Muted' : pct + '%';
     });
   }
 
@@ -274,16 +273,24 @@ function setupPlayers() {
     bar.appendChild(seek);
     bar.appendChild(time);
 
-    /* volume + equalizer row */
-    var volRow = document.createElement('div');
-    volRow.className = 'player-vol';
+    /* volume: a small speaker button on the right that opens a slider.
+       It only shows while this song is playing. */
+    var volWrap = document.createElement('div');
+    volWrap.className = 'vol-wrap';
 
-    var volCtrl = document.createElement('div');
-    volCtrl.className = 'vol-ctrl';
+    var volBtn = document.createElement('button');
+    volBtn.type = 'button';
+    volBtn.className = 'vol-toggle';
+    volBtn.setAttribute('aria-label', 'Volume');
+    volBtn.setAttribute('aria-expanded', 'false');
+
+    var pop = document.createElement('div');
+    pop.className = 'vol-pop';
+    pop.hidden = true;
 
     var mute = document.createElement('button');
     mute.type = 'button';
-    mute.className = 'vol-btn';
+    mute.className = 'vol-mute';
 
     var slider = document.createElement('input');
     slider.type = 'range';
@@ -291,28 +298,34 @@ function setupPlayers() {
     slider.min = 0; slider.max = 100; slider.step = 1;
     slider.setAttribute('aria-label', 'Volume');
 
-    var volText = document.createElement('span');
-    volText.className = 'vol-text';
-    volText.textContent = 'Volume';
+    var pctText = document.createElement('span');
+    pctText.className = 'vol-pct';
 
-    volCtrl.appendChild(mute);
-    volCtrl.appendChild(slider);
-    volCtrl.appendChild(volText);
+    pop.appendChild(mute);
+    pop.appendChild(slider);
+    pop.appendChild(pctText);
+    volWrap.appendChild(volBtn);
+    volWrap.appendChild(pop);
+    bar.appendChild(volWrap);
 
-    var eq = document.createElement('span');
-    eq.className = 'eq';
-    eq.setAttribute('aria-hidden', 'true');
-    eq.innerHTML = '<i></i><i></i><i></i><i></i>';
-
-    volRow.appendChild(volCtrl);
-    volRow.appendChild(eq);
+    function closePop() { pop.hidden = true; volBtn.setAttribute('aria-expanded', 'false'); }
+    volBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = pop.hidden;
+      document.querySelectorAll('.vol-pop').forEach(function (p) { p.hidden = true; });
+      document.querySelectorAll('.vol-toggle').forEach(function (b2) { b2.setAttribute('aria-expanded', 'false'); });
+      pop.hidden = !open;
+      volBtn.setAttribute('aria-expanded', String(open));
+    });
+    pop.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', closePop);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
 
     box.appendChild(btn);
     box.appendChild(bar);
-    box.appendChild(volRow);
 
     all.push(audio);
-    ui.push({ slider: slider, mute: mute });
+    ui.push({ slider: slider, mute: mute, btn: volBtn, pct: pctText });
 
     function total() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : guess; }
     function paint() {
@@ -361,40 +374,158 @@ function setupPlayers() {
     audio.addEventListener('play', function () {
       row.classList.add('is-playing');
       setButton(true);
-      /* phone nav: show a small spinning disc with this song's cover */
-      var bn = document.getElementById('bottomNav');
-      var cover = row.querySelector('.track-art');
-      var mini = bn && bn.querySelector('.mini-disc img');
-      if (mini && cover) { mini.src = cover.getAttribute('src'); bn.classList.add('is-playing'); }
-      /* "now playing" chip in the header (desktop) and label by the disc (phone) */
-      var label = title + (artist ? ' \u2013 ' + artist : '');
-      var chip = document.getElementById('npChip');
-      if (chip && cover) {
-        chip.querySelector('img').src = cover.getAttribute('src');
-        document.getElementById('npTitle').textContent = label;
-        chip.hidden = false;
-        document.body.classList.add('is-playing');
-      }
-      var mt = document.getElementById('miniTitle');
-      if (mt) mt.textContent = title;
+      current = audio;
+      currentInfo = { title: title, artist: artist, cover: row.querySelector('.track-art') };
+      nowShow(true);
       /* once anyone has pressed play, stop the attention pulse everywhere */
       document.querySelectorAll('.player.is-fresh').forEach(function (b) { b.classList.remove('is-fresh'); });
     });
-    function stopped() {
+    function stopped(ended) {
+      closePop();
       row.classList.remove('is-playing');
-      var bn2 = document.getElementById('bottomNav');
-      if (bn2) bn2.classList.remove('is-playing');
-      var chip2 = document.getElementById('npChip');
-      if (chip2) chip2.hidden = true;
-      document.body.classList.remove('is-playing');
       setButton(false);
+      if (audio !== current) return;
+      /* a paused song keeps its disc so it can be resumed; a finished one is dismissed */
+      if (ended) nowHide(); else nowShow(false);
     }
-    audio.addEventListener('pause', stopped);
-    audio.addEventListener('ended', function () { stopped(); audio.currentTime = 0; paint(); });
-    audio.addEventListener('timeupdate', paint);
-    audio.addEventListener('loadedmetadata', paint);
-    audio.addEventListener('error', function () { stopped(); box.classList.add('is-error'); });
+    audio.addEventListener('pause', function () { stopped(audio.ended); });
+    audio.addEventListener('ended', function () { stopped(true); audio.currentTime = 0; paint(); });
+    audio.addEventListener('timeupdate', function () { paint(); if (audio === current) panelPaint(); });
+    audio.addEventListener('loadedmetadata', function () { paint(); if (audio === current) panelPaint(); });
+    audio.addEventListener('error', function () { stopped(true); box.classList.add('is-error'); });
   });
+
+  /* ---- now-playing disc: click it to open a small control panel ---- */
+  var current = null;
+  var currentInfo = null;
+  var bn = document.getElementById('bottomNav');
+  var chip = document.getElementById('npChip');
+  var mini = bn && bn.querySelector('.mini-disc');
+  var panel = document.getElementById('npPanel');
+
+  var pSeek, pTime, pPlay, pMute, pVol, pPct, pTitle, pArtist, pCover;
+  if (panel) {
+    pSeek = document.getElementById('npSeek');
+    pTime = document.getElementById('npTime');
+    pPlay = document.getElementById('npPlay');
+    pMute = document.getElementById('npMute');
+    pVol = document.getElementById('npVol');
+    pPct = document.getElementById('npPct');
+    pTitle = document.getElementById('npPTitle');
+    pArtist = document.getElementById('npPArtist');
+    pCover = document.getElementById('npPCover');
+    ui.push({ slider: pVol, mute: pMute, btn: null, pct: pPct });
+    if (!canSetVolume) panel.classList.add('no-volume');
+  }
+
+  function panelPaint() {
+    if (!panel || !current) return;
+    var d = isFinite(current.duration) && current.duration > 0 ? current.duration : 0;
+    var ratio = d ? Math.min(1, current.currentTime / d) : 0;
+    pSeek.value = Math.round(ratio * 1000);
+    pSeek.style.setProperty('--pct', (ratio * 100).toFixed(1) + '%');
+    pTime.textContent = fmt(current.currentTime) + ' / ' + fmt(d);
+  }
+  function panelButton() {
+    var playing = current && !current.paused;
+    pPlay.innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + '<span class="lbl">' + (playing ? 'Pause' : 'Play') + '</span>';
+    pPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function nowShow(playing) {
+    if (!currentInfo) return;
+    var cover = currentInfo.cover ? currentInfo.cover.getAttribute('src') : '';
+    var label = currentInfo.title + (currentInfo.artist ? ' \u2013 ' + currentInfo.artist : '');
+    if (bn) {
+      if (cover && mini) mini.querySelector('img').src = cover;
+      bn.classList.add('is-playing');
+      bn.classList.toggle('is-paused', !playing);
+      var mt = document.getElementById('miniTitle');
+      if (mt) mt.textContent = currentInfo.title;
+    }
+    if (chip) {
+      if (cover) chip.querySelector('img').src = cover;
+      document.getElementById('npTitle').textContent = label;
+      chip.querySelector('.np-k').textContent = playing ? 'Now playing' : 'Paused';
+      chip.classList.toggle('is-paused', !playing);
+      chip.hidden = false;
+    }
+    document.body.classList.add('is-playing');
+    if (panel) {
+      if (cover) pCover.src = cover;
+      pTitle.textContent = currentInfo.title;
+      pArtist.textContent = currentInfo.artist;
+      panelButton();
+      panelPaint();
+    }
+  }
+  function nowHide() {
+    if (bn) bn.classList.remove('is-playing', 'is-paused');
+    if (chip) chip.hidden = true;
+    document.body.classList.remove('is-playing');
+    closePanel();
+  }
+  function closePanel() {
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    [chip, mini].forEach(function (t) { if (t) t.setAttribute('aria-expanded', 'false'); });
+  }
+  function togglePanel(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!panel) return;
+    var open = panel.hidden;
+    panel.hidden = !open;
+    [chip, mini].forEach(function (t) { if (t) t.setAttribute('aria-expanded', String(open)); });
+    if (open) { panelButton(); panelPaint(); }
+  }
+
+  if (panel) {
+    [chip, mini].forEach(function (t) {
+      if (!t) return;
+      t.setAttribute('aria-expanded', 'false');
+      t.setAttribute('aria-controls', 'npPanel');
+      t.addEventListener('click', togglePanel);
+    });
+    if (mini) {
+      mini.setAttribute('role', 'button');
+      mini.setAttribute('tabindex', '0');
+      mini.setAttribute('aria-label', 'Open player controls');
+      mini.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') togglePanel(e); });
+    }
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', closePanel);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+    document.getElementById('npClose').addEventListener('click', closePanel);
+
+    pPlay.addEventListener('click', function () {
+      if (!current) return;
+      if (current.paused) {
+        all.forEach(function (o) { if (o !== current) o.pause(); });
+        var p = current.play();
+        if (p && p.catch) p.catch(function () {});
+      } else { current.pause(); }
+    });
+    pSeek.addEventListener('input', function () {
+      if (!current) return;
+      var d = isFinite(current.duration) && current.duration > 0 ? current.duration : 0;
+      if (d) { current.currentTime = (pSeek.value / 1000) * d; panelPaint(); }
+    });
+    pVol.addEventListener('input', function () {
+      volume = pVol.value / 100;
+      if (volume > 0) muted = false;
+      applyVolume();
+      saveVolume();
+    });
+    pMute.addEventListener('click', function () {
+      if (muted || volume === 0) { muted = false; if (volume === 0) volume = 0.5; } else { muted = true; }
+      applyVolume();
+      saveVolume();
+    });
+    all.forEach(function (a) {
+      a.addEventListener('play', panelButton);
+      a.addEventListener('pause', panelButton);
+    });
+  }
 
   applyVolume();
 }

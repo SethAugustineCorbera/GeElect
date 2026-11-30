@@ -1,0 +1,134 @@
+/* =========================================================
+   Comic extras for the Cartoons part: action rays, sound
+   effects, narration boxes, halftone shading and caption
+   boxes. Loaded after themes.css.
+   ========================================================= */
+
+.theme-comic { overflow: hidden; }
+.theme-comic > .container { position: relative; z-index: 1; }
+
+/* action rays radiating from the top-left corner */
+.theme-comic::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 640px;
+  background: repeating-conic-gradient(from 0deg at 8% -6%, rgba(255, 196, 36, 0.42) 0deg 5deg, transparent 5deg 11deg);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  pointer-events: none;
+}
+/* halftone shading in the bottom-right corner */
+.theme-comic::after {
+  content: "";
+  position: absolute; right: 0; bottom: 0; width: min(60%, 640px); height: 420px;
+  background: radial-gradient(rgba(22, 19, 15, 0.22) 28%, transparent 31%) 0 0 / 10px 10px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 40%, #000 100%);
+          mask-image: linear-gradient(135deg, transparent 40%, #000 100%);
+  pointer-events: none;
+}
+
+/* heading: stacked 3D lettering */
+.theme-comic .part-head h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-shadow: 3px 3px 0 var(--yellow), 6px 6px 0 var(--ink);
+}
+.theme-comic .part-num { color: var(--yellow); -webkit-text-stroke: 3px var(--ink); text-shadow: 6px 6px 0 var(--ink); }
+.theme-comic .part-label {
+  background: var(--yellow); color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+/* the intro reads like a narration box */
+.theme-comic .part-lede {
+  position: relative;
+  max-width: 50rem;
+  padding: 26px 26px 22px;
+  background: #fff3b8;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.theme-comic .part-lede::before {
+  content: "Meanwhile in the Philippines\2026";
+  position: absolute; top: -15px; left: 18px;
+  padding: 3px 12px;
+  background: var(--ink); color: var(--yellow);
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* sound effects */
+.sfx {
+  position: absolute; z-index: 3;
+  display: grid; place-items: center;
+  width: 118px; aspect-ratio: 1;
+  padding: 12px;
+  background: var(--yellow);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--ink);
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  clip-path: polygon(50% 0, 61% 14%, 79% 8%, 80% 27%, 98% 31%, 88% 47%, 100% 62%, 82% 68%, 82% 88%, 63% 84%, 50% 100%, 38% 85%, 20% 90%, 18% 70%, 0 63%, 12% 48%, 2% 31%, 20% 27%, 21% 9%, 39% 15%);
+  filter: drop-shadow(4px 4px 0 var(--ink));
+  pointer-events: none;
+  animation: sfx-pop 2.6s ease-in-out infinite;
+}
+.sfx-pow { top: -74px; right: 0; --r: 10deg; }
+.sfx-slash { top: -34px; right: -34px; --r: 12deg; }
+.sfx-zap { top: -34px; right: -34px; --r: -10deg; background: #7fd3ff; color: var(--blue); }
+@keyframes sfx-pop {
+  0%, 100% { transform: rotate(var(--r, 8deg)) scale(1); }
+  50% { transform: rotate(calc(var(--r, 8deg) + 3deg)) scale(1.07); }
+}
+.theme-comic .feature-art { position: relative; }
+
+/* image panels: thicker frames, halftone shading, caption boxes */
+.theme-comic .shot { border-width: 4px; }
+.theme-comic .shot::after {
+  content: "";
+  position: absolute; inset: 0 0 auto 0;
+  aspect-ratio: 1 / 1.4;
+  background: radial-gradient(rgba(22, 19, 15, 0.35) 25%, transparent 29%) 0 0 / 7px 7px;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(135deg, transparent 62%, #000 100%);
+          mask-image: linear-gradient(135deg, transparent 62%, #000 100%);
+  pointer-events: none;
+}
+.theme-comic .thumbs .shot::after { display: none; }
+.theme-comic .shot figcaption {
+  background: var(--yellow); color: var(--ink);
+  border-top: 4px solid var(--ink);
+  font-family: var(--font-display); font-stretch: 85%; font-weight: 800;
+  font-size: 0.82rem; letter-spacing: 0.03em; text-transform: uppercase;
+}
+.theme-comic .feature-art > .shot:first-of-type { transform: rotate(-1.2deg); }
+.theme-comic .feature:nth-of-type(even) .feature-art > .shot:first-of-type { transform: rotate(1.2deg); }
+
+/* feature panels */
+.theme-comic .feature-text { box-shadow: 8px 8px 0 var(--ink); border-width: 4px; }
+.theme-comic .feature-name {
+  border-width: 4px;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #fff;
+  letter-spacing: 0.01em;
+}
+.theme-comic .credit-box dt { background: var(--red); color: #fff; }
+.theme-comic .caption-box { border-width: 3px; box-shadow: 5px 5px 0 var(--ink); }
+
+@media (max-width: 820px) {
+  .sfx { width: 88px; font-size: 1.05rem; }
+  .sfx-pow { top: -52px; right: 0; }
+  .sfx-slash, .sfx-zap { top: -26px; right: -8px; }
+  .theme-comic::before { height: 420px; }
+  .theme-comic .part-lede { padding: 24px 18px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sfx { animation: none; transform: rotate(var(--r, 8deg)); } }

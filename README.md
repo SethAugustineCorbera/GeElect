@@ -27,3 +27,6 @@ Facts cite free, trusted sources (news outlets, government pages, Britannica, Op
 - The two lenses / two establishments are large choice cards with a "Click to view" cue.
 - Music: labelled Play/Pause buttons, a "Press play to listen" hint, click-the-record to play, and a shared volume slider (remembered in the browser; hidden on iPhones, which control volume with hardware buttons).
 - `css/mobile.css` holds the phone refinements: 16px body text with 1.6 line height, no text under ~12.8px, a floating bottom navigation bar with a sliding bubble that follows the section on screen (Home, Cartoons, Music, Panabo, About), and a spinning disc above the bar while a song plays. On desktop, a "Now playing" chip with a spinning disc appears in the header.
+- `css/comic.css` adds the extra comic styling for the Cartoons part (action rays, sound-effect bursts, narration box, halftone shading, caption boxes).
+- Volume: a small speaker button appears on the right of the song that is playing and opens a slider.
+- Clicking the spinning disc (header chip on desktop, floating disc on phones) opens a small control panel with pause/play, a song-position slider and a volume slider.
